@@ -101,19 +101,22 @@ footer { padding: 28px var(--pad) 44px; border-top: 1px solid var(--line); font-
 @media (max-width: 760px) {
   body { font-size: 18px; }
   .hero p { font-size: 18px; }
+  nav { gap: 18px; }
+  .logo, nav a { white-space: nowrap; }
   .hero::after { background: linear-gradient(to top, #000 4%, rgb(0 0 0 / .8) 50%, rgb(0 0 0 / .5) 72%, rgb(0 0 0 / .3) 85%, rgb(0 0 0 / .6)); }
   .split, .gallery, .steps { grid-template-columns: 1fr; }
   .ba.wide { aspect-ratio: 4 / 3; }
   .face { justify-self: stretch; max-width: none; }
   .list li { grid-template-columns: 1fr; }
 }
+@media (max-width: 360px) { nav a[href="#pilot"] { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero .wipe { animation: none; --p: 50%; } }
 </style>
 </head>
 <body>
 <header>
   <a class="logo" href="./">Parth Kaushik</a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#pilot">Pilot</a></nav>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#pilot">Pilot</a><a href="https://calendar.app.google/djmXQRpaeMtxyV719">Book a call</a></nav>
 </header>
 
 <main>
@@ -124,7 +127,7 @@ footer { padding: 28px var(--pad) 44px; border-top: 1px solid var(--line); font-
   <div class="text">
     <h1>I take AI ideas to working pilots, then to production</h1>
     <p>I'm Parth Kaushik. I spent nearly three years building and leading computer vision and AI projects for clients at Big Vision LLC.</p>
-    <div class="actions"><a class="btn" href="#work">See the work</a><a href="assets/parth-kaushik-resume.pdf">Full resume (PDF)</a></div>
+    <div class="actions"><a class="btn" href="https://calendar.app.google/djmXQRpaeMtxyV719">Book a discovery call</a><a href="#work">See the work</a><a href="assets/parth-kaushik-resume.pdf">Full resume (PDF)</a></div>
   </div>
 </div>
 
@@ -207,7 +210,7 @@ footer { padding: 28px var(--pad) 44px; border-top: 1px solid var(--line); font-
     <li><h3>Build</h3><p>Seven days from when I have your data, you get a working pilot, tested on that data.</p></li>
     <li><h3>Decide</h3><p>You see the results against the number, plus the cost to run it. Hit it, and we plan production. Miss it, and you're refunded in full.</p></li>
   </ol>
-  <div class="actions"><a class="btn" href="mailto:rupanshparth9@gmail.com?subject=Pilot">Start a pilot</a><a href="mailto:rupanshparth9@gmail.com">rupanshparth9@gmail.com</a><a href="https://www.linkedin.com/in/parth-kaushik-389791221/">LinkedIn</a><a href="https://x.com/ParthKaushik09">X</a><a href="https://github.com/Rupanshparth/weekend-builds">GitHub</a></div>
+  <div class="actions"><a class="btn" href="https://calendar.app.google/djmXQRpaeMtxyV719">Book a discovery call</a><a href="mailto:rupanshparth9@gmail.com">rupanshparth9@gmail.com</a><a href="https://www.linkedin.com/in/parth-kaushik-389791221/">LinkedIn</a><a href="https://x.com/ParthKaushik09">X</a><a href="https://github.com/Rupanshparth/weekend-builds">GitHub</a></div>
 </div></section>
 </main>
 <footer>© 2026 Parth Kaushik. B.Tech Engineering Physics, IIT Bombay.</footer>
