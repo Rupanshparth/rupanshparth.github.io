@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parth Kaushik | AI and computer vision</title>
+<meta name="description" content="Parth Kaushik takes AI and computer vision ideas to working pilots and production. Selected work, results and contact.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://rupanshparth.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rupanshparth.github.io/">
+<meta property="og:title" content="Parth Kaushik | AI and computer vision">
+<meta property="og:description" content="I take AI ideas to working pilots, then to production.">
+<meta property="og:image" content="https://rupanshparth.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Barlow; src: url("assets/barlow-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Barlow; src: url("assets/barlow-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@property --p { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+:root { --soft: #a9acb1; --line: #2b2d30; --pad: max(clamp(20px, 4.5vw, 64px), calc(50vw - 640px)); color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: #000; }
+body { margin: 0; background: #000; color: #fff; font: 400 19px/1.55 Barlow, system-ui, sans-serif; }
+h1, h2, h3, p, dl, dd, ul, figure { margin: 0; }
+h1, h2, h3 { font-weight: 400; text-wrap: balance; }
+a { color: inherit; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, video:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+img, video { display: block; max-width: 100%; }
+
+header { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px var(--pad); }
+.logo { font-size: 21px; font-weight: 500; text-decoration: none; }
+nav { display: flex; gap: 28px; font-size: 16px; font-weight: 500; }
+nav a { text-decoration: none; padding: 8px 0; }
+nav a:hover { text-decoration: underline; }
+
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 600px; max-height: 1100px; display: flex; align-items: flex-end; overflow: hidden; }
+.hero .wipe { position: absolute; inset: 0; animation: sweep 12s ease-in-out infinite; }
+.hero .wipe img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero .wipe::after { content: ""; position: absolute; inset: 0 auto 0 var(--p); width: 2px; background: #fff; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #000 2%, rgb(0 0 0 / .84) 36%, rgb(0 0 0 / .15) 74%, rgb(0 0 0 / .6)), linear-gradient(to right, rgb(0 0 0 / .5), transparent 60%); }
+.after { clip-path: inset(0 0 0 var(--p)); }
+@keyframes sweep { 0%, 12% { --p: 100%; } 45%, 62% { --p: 0%; } 95%, 100% { --p: 100%; } }
+.hero .text { position: relative; z-index: 2; padding: 0 var(--pad) clamp(40px, 7vh, 80px); }
+h1 { max-width: 11.5em; }
+h1 { font-size: clamp(40px, 5.6vw, 76px); line-height: 1.06; }
+.hero p { margin-top: 18px; max-width: 620px; font-size: 20px; line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 30px; }
+.btn { background: #fff; color: #000; text-decoration: none; padding: 13px 24px; border-radius: 2px; font-weight: 500; }
+.btn:hover { background: #d9dadc; }
+
+section { padding: clamp(72px, 11vw, 144px) var(--pad); }
+.in { max-width: 1280px; margin: 0 auto; }
+h2 { font-size: clamp(34px, 4.4vw, 58px); line-height: 1.1; max-width: 17em; }
+.lead { margin-top: 22px; max-width: 660px; color: var(--soft); }
+.lead + .lead { margin-top: 14px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px clamp(32px, 6vw, 96px); align-items: center; }
+
+.stats { display: flex; flex-wrap: wrap; gap: 32px clamp(40px, 7vw, 104px); margin-top: 44px; }
+.stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.stats dd { font-size: clamp(38px, 4.4vw, 60px); line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.stats dt { margin-top: 8px; color: var(--soft); font-size: 17px; }
+.note { margin-top: 22px; font-size: 16px; color: var(--soft); }
+
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; }
+.ba { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #111; }
+.ba.wide { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+.ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ba.wide img { object-position: 50% 22%; }
+.ba::after { content: ""; position: absolute; inset: 0 auto 0 calc(var(--p) - 1px); width: 2px; background: #fff; box-shadow: 0 0 6px rgb(0 0 0 / .5); pointer-events: none; }
+.ba span { position: absolute; z-index: 1; bottom: 12px; padding: 3px 10px; background: rgb(0 0 0 / .72); font-size: 15px; pointer-events: none; }
+.ba .b { left: 12px; } .ba .a { right: 12px; }
+.ba i { position: absolute; z-index: 1; top: 50%; left: var(--p); width: 44px; height: 44px; margin: -22px; border-radius: 50%; background: #fff; pointer-events: none; }
+.ba i::before { content: ""; position: absolute; inset: 0; background: #000; clip-path: polygon(27% 50%, 42% 36%, 42% 64%, 27% 50%, 73% 50%, 58% 36%, 58% 64%, 73% 50%); }
+.ba input { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.ba:focus-within { outline: 2px solid #fff; outline-offset: 3px; }
+.cap { margin-top: 16px; font-size: 16px; color: var(--soft); }
+.cap a { color: #fff; }
+
+.streams { display: grid; grid-template-columns: repeat(10, 1fr); gap: clamp(4px, .7vw, 9px); }
+.streams b { aspect-ratio: 16 / 10; border: 1px solid #66696e; }
+.face { width: 100%; max-width: 512px; justify-self: end; aspect-ratio: 1; background: #111; }
+
+.clip { width: 100%; height: auto; background: #111; }
+.list { list-style: none; padding: 0; margin-top: 40px; }
+.list li { display: grid; grid-template-columns: 1fr 1.6fr; gap: 4px 48px; padding: 24px 0; border-top: 1px solid var(--line); }
+.list li:last-child { border-bottom: 1px solid var(--line); }
+.list h3 { font-size: 23px; line-height: 1.35; }
+.list p { color: var(--soft); }
+.list p a { color: #fff; }
+.steps { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px clamp(28px, 4vw, 64px); }
+.steps li { border-top: 1px solid #fff; padding-top: 20px; }
+.steps h3 { font-size: 28px; line-height: 1.2; }
+.steps p { margin-top: 10px; color: var(--soft); }
+.steps + .actions { margin-top: 52px; }
+footer { padding: 28px var(--pad) 44px; border-top: 1px solid var(--line); font-size: 16px; color: var(--soft); }
+
+@media (max-width: 760px) {
+  body { font-size: 18px; }
+  .hero p { font-size: 18px; }
+  .hero::after { background: linear-gradient(to top, #000 4%, rgb(0 0 0 / .8) 50%, rgb(0 0 0 / .5) 72%, rgb(0 0 0 / .3) 85%, rgb(0 0 0 / .6)); }
+  .split, .gallery, .steps { grid-template-columns: 1fr; }
+  .ba.wide { aspect-ratio: 4 / 3; }
+  .face { justify-self: stretch; max-width: none; }
+  .list li { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero .wipe { animation: none; --p: 50%; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="./">Parth Kaushik</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#pilot">Pilot</a></nav>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wipe" role="img" aria-label="A car interior photo, before and after AI editing">
+    <img src="assets/media/hero-before.jpg" alt="" fetchpriority="high"><img class="after" src="assets/media/hero-after.jpg" alt="">
+  </div>
+  <div class="text">
+    <h1>I take AI ideas to working pilots, then to production</h1>
+    <p>I'm Parth Kaushik. I spent nearly three years building and leading computer vision and AI projects for clients at Big Vision LLC.</p>
+    <div class="actions"><a class="btn" href="#work">See the work</a><a href="assets/parth-kaushik-resume.pdf">Full resume (PDF)</a></div>
+  </div>
+</div>
+
+<section id="work"><div class="in">
+  <h2>Studio car photos without the studio</h2>
+  <p class="lead">Car dealers take photos wherever the car is parked, so the paint picks up reflections and the background is a busy lot.</p>
+  <p class="lead">For a US car-dealer photo platform, I led the work on an AI model that removes the reflections and places the car in a clean studio. It went from an idea to a live pilot. Then we made it about 15 times faster.</p>
+  <dl class="stats">
+    <div><dt>time per photo</dt><dd>88 s → 6 s</dd></div>
+    <div><dt>estimated cost per photo</dt><dd>10¢ → under 1¢</dd></div>
+  </dl>
+  <p class="note">Same type of GPU before and after. Cost is estimated from GPU time.</p>
+  <div class="gallery">
+    <div class="ba"><img src="assets/media/suv-before.jpg" alt="White SUV on a dealer lot" loading="lazy"><img class="after" src="assets/media/suv-after.jpg" alt="The same SUV in a clean studio" loading="lazy"><span class="b">Before</span><span class="a">After</span><i></i><input type="range" min="0" max="100" value="50" aria-label="Compare the SUV before and after"></div>
+    <div class="ba"><img src="assets/media/truck-before.jpg" alt="Black pickup on a dirt lot with reflections in the paint" loading="lazy"><img class="after" src="assets/media/truck-after.jpg" alt="The same pickup in a clean studio without the reflections" loading="lazy"><span class="b">Before</span><span class="a">After</span><i></i><input type="range" min="0" max="100" value="50" aria-label="Compare the pickup before and after"></div>
+    <div class="ba wide"><img src="assets/media/dash-before.jpg" alt="Truck dashboard with harsh sunlight" loading="lazy"><img class="after" src="assets/media/dash-after.jpg" alt="The same dashboard with even light" loading="lazy"><span class="b">Before</span><span class="a">After</span><i></i><input type="range" min="0" max="100" value="50" aria-label="Compare the dashboard before and after"></div>
+  </div>
+  <p class="cap">Drag to compare. Dealer plates are blurred. <a href="https://docs.google.com/presentation/d/1WUfyJ4m6080Zv5-YQ0-UHHhpG-fXIygRN93QQCT_1qU/edit?usp=sharing">More examples</a></p>
+</div></section>
+
+<section><div class="in split">
+  <div>
+    <h2>Security cameras that rarely mistake a phone for a gun</h2>
+    <p class="lead">A weapon-detection company needed alerts its customers could trust, on live video from many cameras at once.</p>
+    <p class="lead">I led the work. We retrained the AI on the cases it got wrong, and reworked the video processing so the same server could handle more. The improved model is in production.</p>
+  </div>
+  <figure><div class="streams" id="streams" role="img" aria-label="A grid of 80 camera streams"></div><figcaption class="cap">80 live streams on one server</figcaption></figure>
+  <dl class="stats" style="grid-column:1/-1;margin-top:0">
+    <div><dt>phones flagged as guns, in testing</dt><dd>10.2% → 0.5%</dd></div>
+    <div><dt>the video processed per second</dt><dd>3.2×</dd></div>
+  </dl>
+</div></section>
+
+<section><div class="in split">
+  <div>
+    <h2>One photo and a voice become a talking video</h2>
+    <p class="lead">For a social media company, I built the AI that turns a single portrait and a voice recording into a moving, speaking face. It runs in real time, at 20 frames a second.</p>
+    <p class="lead">Press play to hear it. This voice wasn't in the training data.</p>
+  </div>
+  <video class="face" controls playsinline preload="none" poster="assets/media/talking-face.jpg" src="assets/media/talking-face.mp4" aria-label="Generated talking face sample with sound"></video>
+</div></section>
+
+<section><div class="in split">
+  <div>
+    <h2>Knowing which drink left the fridge</h2>
+    <p class="lead">A multinational beverage company wanted to see how shoppers use its store fridges. I built a system that watches from above, recognises each drink, and logs what was taken, moved or put back, and from which shelf.</p>
+    <dl class="stats"><div><dt>events fully right, on 25 test videos</dt><dd>49 of 54</dd></div></dl>
+  </div>
+  <video class="clip" controls muted loop playsinline preload="none" poster="assets/media/fridge.jpg" src="assets/media/fridge.mp4" aria-label="Overhead view of a store fridge with each drink tracked as hands take and return cans"></video>
+</div></section>
+
+<section><div class="in split">
+  <div>
+    <h2>Measuring vehicles from road cameras</h2>
+    <p class="lead">For one of the world's largest toll road operators, I built a system that works out a vehicle's type, height, length and speed from ordinary front and rear camera feeds, and matches the same vehicle across both.</p>
+    <dl class="stats">
+      <div><dt>average height error</dt><dd>under 5%</dd></div>
+      <div><dt>average length error</dt><dd>under 7%</dd></div>
+    </dl>
+    <p class="note">Tested on 4,000 vehicles. Length covers light and medium vehicles.</p>
+  </div>
+  <video class="clip" controls muted loop playsinline preload="none" poster="assets/media/vehicles.jpg" src="assets/media/vehicles.mp4" aria-label="Two road cameras with vehicles labelled by type, height, length and width"></video>
+</div></section>
+
+<section><div class="in">
+  <h2>Talks, articles and side projects</h2>
+  <ul class="list">
+    <li><h3><a href="https://www.youtube.com/watch?v=fzin-xKonRk">OpenCV Live, episode 168</a></h3><p>A talk comparing AI lip sync models.</p></li>
+    <li><h3>LearnOpenCV articles</h3><p><a href="https://learnopencv.com/deciphering-llms/">How language models work</a>, <a href="https://learnopencv.com/fine-tuning-llms-using-peft/">fine-tuning them</a>, and <a href="https://learnopencv.com/rag-with-llms/">connecting them to your own documents</a>.</p></li>
+    <li><h3><a href="https://github.com/Rupanshparth/weekend-builds/tree/main/builds/2026-12-06-inspection-fix-list">Inspection fix list</a></h3><p>Turns a failed restaurant inspection into a to-do list. Tested on 15 real reports, with the code public.</p></li>
+    <li><h3><a href="https://github.com/Rupanshparth/weekend-builds/tree/main/builds/2026-12-05-hail-morning-brief">Hail morning brief</a></h3><p>Shows roofing companies which counties to check first after a storm, using US government reports. The code is public.</p></li>
+  </ul>
+</div></section>
+
+<section id="pilot"><div class="in">
+  <h2>A working pilot in one week, or your money back</h2>
+  <p class="lead">You bring one problem and your own data. We agree on the result in writing before I start. If the pilot misses it, you get 100% of your fee back.</p>
+  <ol class="steps">
+    <li><h3>Agree</h3><p>One problem, one number to hit, and how we'll measure it. If I don't think I can hit it, I'll tell you before you pay.</p></li>
+    <li><h3>Build</h3><p>Seven days from when I have your data, you get a working pilot, tested on that data.</p></li>
+    <li><h3>Decide</h3><p>You see the results against the number, plus the cost to run it. Hit it, and we plan production. Miss it, and you're refunded in full.</p></li>
+  </ol>
+  <div class="actions"><a class="btn" href="mailto:rupanshparth9@gmail.com?subject=Pilot">Start a pilot</a><a href="mailto:rupanshparth9@gmail.com">rupanshparth9@gmail.com</a><a href="https://www.linkedin.com/in/parth-kaushik-389791221/">LinkedIn</a><a href="https://x.com/ParthKaushik09">X</a><a href="https://github.com/Rupanshparth/weekend-builds">GitHub</a></div>
+</div></section>
+</main>
+<footer>© 2026 Parth Kaushik. B.Tech Engineering Physics, IIT Bombay.</footer>
+<script>
+document.querySelectorAll('.ba input').forEach(function (r) {
+  function set() { r.parentNode.style.setProperty('--p', r.value + '%'); }
+  r.addEventListener('input', set); set();
+});
+document.getElementById('streams').innerHTML = '<b></b>'.repeat(80);
+// Silent clips play only while on screen
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) {
+    if (e.isIntersecting) { var p = e.target.play(); if (p) p.catch(function () {}); } else { e.target.pause(); }
+  }); }, { threshold: .5 });
+  document.querySelectorAll('.clip').forEach(function (v) { io.observe(v); });
+}
+</script>
+</body>
+</html>
