@@ -78,6 +78,11 @@ h2 { font-size: clamp(34px, 4.4vw, 58px); line-height: 1.1; max-width: 17em; }
 .ba input { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
 .ba:focus-within { outline: 2px solid #fff; outline-offset: 3px; }
 .cap { margin-top: 16px; font-size: 16px; color: var(--soft); }
+.sub { margin-top: 88px; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.2; }
+.txt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 10px; margin-top: 36px; max-width: 640px; }
+.txt span { color: var(--soft); font-size: 15px; }
+.txt img { width: 100%; aspect-ratio: 13 / 8; object-fit: cover; background: #111; }
+.ba.text { aspect-ratio: 16 / 9; margin-top: 24px; max-width: 640px; }
 .cap a { color: #fff; }
 
 .streams { display: grid; grid-template-columns: repeat(10, 1fr); gap: clamp(4px, .7vw, 9px); }
@@ -147,6 +152,23 @@ footer { padding: 28px var(--pad) 44px; border-top: 1px solid var(--line); font-
     <div class="ba wide"><img src="assets/media/dash-before.jpg" alt="Truck dashboard with harsh sunlight" loading="lazy"><img class="after" src="assets/media/dash-after.jpg" alt="The same dashboard with even light" loading="lazy"><span class="b">Before</span><span class="a">After</span><i></i><input type="range" min="0" max="100" value="50" aria-label="Compare the dashboard before and after"></div>
   </div>
   <p class="cap">Drag to compare. Dealer plates are blurred. <a href="https://docs.google.com/presentation/d/1WUfyJ4m6080Zv5-YQ0-UHHhpG-fXIygRN93QQCT_1qU/edit?usp=sharing">More examples</a></p>
+
+  <h3 class="sub">Small text stays readable</h3>
+  <p class="lead">AI photo editing tends to turn small labels and badges into scribbles. I designed a step that puts the original text detail back into the edited photo, without retraining the model. It's live in production.</p>
+  <dl class="stats">
+    <div><dt>text errors, interior photos</dt><dd>60% → 8%</dd></div>
+    <div><dt>text errors, exterior photos</dt><dd>37% → 5%</dd></div>
+  </dl>
+  <p class="note">Measured by reading the text with OCR: 151 text regions in 15 live interior photos, 25 in 15 exterior photos. Adds 0.1 to 0.3 s per photo.</p>
+  <div class="txt">
+    <span>Original photo</span><span>AI edit</span><span>With the fix</span>
+    <img src="assets/media/text-push-0.jpg" alt="PUSH SOUND button label, original photo"><img src="assets/media/text-push-1.jpg" alt="PUSH SOUND button label, garbled by the AI edit"><img src="assets/media/text-push-2.jpg" alt="PUSH SOUND button label, readable again after the fix">
+    <img src="assets/media/text-screen-0.jpg" alt="SCREEN OFF button label, original photo"><img src="assets/media/text-screen-1.jpg" alt="SCREEN OFF button label, garbled by the AI edit"><img src="assets/media/text-screen-2.jpg" alt="SCREEN OFF button label, readable again after the fix">
+    <img src="assets/media/text-engine-0.jpg" alt="START ENGINE STOP button, original photo"><img src="assets/media/text-engine-1.jpg" alt="START ENGINE STOP button, garbled by the AI edit"><img src="assets/media/text-engine-2.jpg" alt="START ENGINE STOP button, readable again after the fix">
+    <img src="assets/media/text-ford-0.jpg" alt="Ford badge on a white truck, original photo"><img src="assets/media/text-ford-1.jpg" alt="Ford badge on a white truck, garbled by the AI edit"><img src="assets/media/text-ford-2.jpg" alt="Ford badge on a white truck, readable again after the fix">
+  </div>
+  <div class="ba text"><img src="assets/media/text-truck-edit.jpg" alt="Truck side after the AI edit, with the badge text blurred"><img class="after" src="assets/media/text-truck-fix.jpg" alt="The same truck with the badge text sharp again"><span class="b">AI edit</span><span class="a">With the fix</span><i></i><input type="range" min="0" max="100" value="50" aria-label="Compare the truck badge before and after the fix"></div>
+  <p class="cap">Drag to compare. Zoomed in on the door badge.</p>
 </div></section>
 
 <section><div class="in split">
